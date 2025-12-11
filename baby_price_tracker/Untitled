@@ -1,0 +1,53 @@
+Act as a Senior Python Data Engineer. Build a Streamlit MVP for a "Baby Gear Pricing Intelligence" dashboard.
+
+Goal: Create a tool that helps retailers check if they are overpriced compared to competitors, but with smart logic to avoid false alarms on different product versions.
+
+Tech Stack:
+
+streamlit (for the UI)
+
+pandas (for data)
+
+plotly.express (for charts)
+
+Core Features Needed:
+
+Demo Mode (Sidebar):
+
+Add a checkbox "Enable Demo Mode" (Default: True).
+
+If True, generate a Pandas DataFrame with 5-10 rows of realistic, messy baby gear data.
+
+IMPORTANT: The dummy data must include tricky cases:
+
+Case A: "Uppababy Vista V2" vs "Uppababy Vista V3" (Version mismatch).
+
+Case B: "Stokke High Chair + Tray" vs "Stokke High Chair" (Bundle mismatch).
+
+Case C: A clear price difference where I am more expensive.
+
+The Logic Engine (The "Secret Sauce"):
+
+Create a function analyze_prices(df) that adds two columns: Status and Audit_Log.
+
+Rule 1 (Version Safety): If one product name contains "V3"/ "Gen 3" and the other has "V2" / "Gen 2", mark Status as "Mismatch" and Log as "⚠️ Version Mismatch".
+
+Rule 2 (Bundle Safety): If my product has "+" or "Set" and the competitor does not, mark Status as "Mismatch" and Log as "⚠️ Bundle Mismatch".
+
+Rule 3 (Price Check): If names match, calculate the price difference. If My_Price > Competitor_Price, mark Status as "Action Needed".
+
+UI & Visualization:
+
+Display metrics at the top: "Total SKUs Audited" and "Potential Revenue Lost" (sum of price differences for "Action Needed" items).
+
+Show the main DataFrame. Use Pandas Styler to highlight:
+
+Green rows for "Winning" (Cheaper).
+
+Red rows for "Action Needed" (Overpriced).
+
+Yellow rows for "Mismatch" (Different versions).
+
+Add a simple Plotly bar chart showing the price gap for the "Action Needed" items.
+
+Style: Clean, professional, and ready to show a client.
